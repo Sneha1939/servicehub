@@ -1,0 +1,172 @@
+<div class="container">
+
+  <h2>Worker Jobs</h2>
+
+  <p class="subtitle">
+    View assigned jobs and update service progress.
+  </p>
+
+
+  <div class="worker-selector">
+
+    <label>
+      Select Worker
+    </label>
+
+    <select
+      [(ngModel)]="selectedWorkerId"
+      (change)="onWorkerChange()"
+    >
+
+      <option [ngValue]="null">
+        Select worker
+      </option>
+
+      <option
+        *ngFor="let worker of workers"
+        [ngValue]="worker.id"
+      >
+        {{ worker.worker_name }}
+      </option>
+
+    </select>
+
+  </div>
+
+
+  <div
+    class="success-message"
+    *ngIf="successMessage"
+  >
+    {{ successMessage }}
+  </div>
+
+
+  <div
+    class="error-message"
+    *ngIf="errorMessage"
+  >
+    {{ errorMessage }}
+  </div>
+
+
+  <p *ngIf="loading">
+    Loading jobs...
+  </p>
+
+
+  <p
+    *ngIf="
+      selectedWorkerId &&
+      !loading &&
+      jobs.length === 0
+    "
+  >
+    No jobs found for this worker.
+  </p>
+
+
+  <div
+    class="job-card"
+    *ngFor="let job of jobs"
+  >
+
+    <div class="job-header">
+
+      <div>
+
+        <h3>
+          {{ job.service_name }}
+        </h3>
+
+        <small>
+          Assignment #{{ job.assignment_id }}
+        </small>
+
+      </div>
+
+
+      <span
+        class="status"
+        [class.assigned]="
+          job.assignment_status === 'ASSIGNED'
+        "
+        [class.accepted]="
+          job.assignment_status === 'ACCEPTED'
+        "
+        [class.progress]="
+          job.assignment_status === 'IN_PROGRESS'
+        "
+        [class.completed]="
+          job.assignment_status === 'COMPLETED'
+        "
+      >
+        {{ job.assignment_status }}
+      </span>
+
+    </div>
+
+
+    <div class="job-details">
+
+      <p>
+        <strong>Customer:</strong>
+        {{ job.customer_name }}
+      </p>
+
+      <p>
+        <strong>Phone:</strong>
+        {{ job.customer_phone }}
+      </p>
+
+      <p>
+        <strong>Problem:</strong>
+        {{ job.description }}
+      </p>
+
+      <p>
+        <strong>Address:</strong>
+        {{ job.address }}
+      </p>
+
+      <p>
+        <strong>Preferred:</strong>
+
+        {{ job.preferred_date | date:'dd MMM yyyy' }}
+
+        at
+
+        {{ job.preferred_time }}
+      </p>
+
+    </div>
+
+
+    <button
+      *ngIf="
+        job.assignment_status !== 'COMPLETED'
+      "
+      class="action-btn"
+      (click)="
+        updateStatus(
+          job,
+          getNextStatus(job.assignment_status)
+        )
+      "
+    >
+      {{ getActionLabel(job.assignment_status) }}
+    </button>
+
+
+    <div
+      class="completed-text"
+      *ngIf="
+        job.assignment_status === 'COMPLETED'
+      "
+    >
+      Service Completed ✓
+    </div>
+
+  </div>
+
+</div>

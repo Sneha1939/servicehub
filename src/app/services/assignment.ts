@@ -24,4 +24,22 @@ export class AssignmentService {
       }
     );
   }
+  getWorkerJobs(workerId: number): Observable<any[]> {
+
+  return this.http.get<any[]>(
+    `${this.apiUrl}/worker/${workerId}`
+  );
+}
+
+
+updateJobStatus(
+  assignmentId: number,
+  status: string
+): Observable<any> {
+
+  return this.http.put(
+    `${this.apiUrl}/${assignmentId}/status`,
+    { status }
+  );
+}
 }

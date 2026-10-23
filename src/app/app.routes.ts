@@ -11,6 +11,7 @@ import { DedicatedLogin } from './dedicated-login/dedicated-login';
 import { ServiceManagement } from './service-management/service-management';
 import { BookService } from './book-service/book-service';
 import { ServiceRequests } from './service-requests/service-requests';
+import { WorkerJobs } from './worker-jobs/worker-jobs';
 export const routes: Routes = [
   {
     path: '',
@@ -59,5 +60,9 @@ export const routes: Routes = [
 {
   path: 'service-requests',
   component: ServiceRequests
+},
+{
+  path: 'worker-jobs',
+  component: WorkerJobs
 }
 ];

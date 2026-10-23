@@ -89,7 +89,130 @@ const AssignmentController = {
       }
     );
 
+  },
+  updateJobStatus: (req, res) => {
+
+  const assignmentId = req.params.id;
+
+  const { status } = req.body;
+
+
+  const transitions = {
+
+    ASSIGNED: 'ACCEPTED',
+
+    ACCEPTED: 'IN_PROGRESS',
+
+    IN_PROGRESS: 'COMPLETED'
+
+  };
+
+
+  const validStatuses = [
+    'ACCEPTED',
+    'IN_PROGRESS',
+    'COMPLETED'
+  ];
+
+
+  if (!validStatuses.includes(status)) {
+
+    return res.status(400).json({
+      message: 'Invalid job status'
+    });
+
   }
+
+
+  const currentStatus = Object.keys(
+    transitions
+  ).find(
+    key => transitions[key] === status
+  );
+
+
+  AssignmentModel.updateJobStatus(
+    assignmentId,
+    currentStatus,
+    status,
+    (err, result) => {
+
+      if (err) {
+
+        console.log(err.message);
+
+
+        if (
+          err.message === 'ASSIGNMENT_NOT_FOUND'
+        ) {
+
+          return res.status(404).json({
+            message: 'Assignment not found'
+          });
+
+        }
+
+
+        if (
+          err.message ===
+          'INVALID_STATUS_TRANSITION'
+        ) {
+
+          return res.status(409).json({
+            message:
+              'Invalid job status transition'
+          });
+
+        }
+
+
+        return res.status(500).json({
+          message: 'Error updating job status'
+        });
+
+      }
+
+
+      res.json({
+
+        message:
+          `Job status updated to ${status}`,
+
+        assignment_id:
+          result.assignmentId,
+
+        status:
+          result.status
+
+      });
+
+    }
+  );
+
+},
+getWorkerJobs: (req, res) => {
+
+  const workerId = req.params.workerId;
+
+  AssignmentModel.getWorkerJobs(
+    workerId,
+    (err, results) => {
+
+      if (err) {
+
+        console.log(err);
+
+        return res.status(500).json({
+          message: 'Error fetching worker jobs'
+        });
+
+      }
+
+      res.json(results);
+    }
+  );
+
+}
 
 };
 
