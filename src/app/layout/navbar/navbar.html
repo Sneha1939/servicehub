@@ -1,24 +1,89 @@
+
 <div class="app-layout">
   <aside class="sidebar">
 
+    <!-- Branding -->
     <div class="brand">
-      Aggregator Admin
+      <div class="brand-icon">SH</div>
+
+      <div class="brand-text">
+        <span class="brand-name">ServiceHub</span>
+        <span class="brand-subtitle">Management Portal</span>
+      </div>
     </div>
 
+    <!-- Navigation -->
     <nav>
-      <a routerLink="/dashboard">Dashboard</a>
 
-      <a routerLink="/residents">Aggregator Management
-      </a>
+      <div class="nav-section">
+        <div class="section-label">OVERVIEW</div>
 
-      <a routerLink="/visitors">SPOC Management</a>
+        <a routerLink="/dashboard" routerLinkActive="active">
+          <mat-icon>dashboard</mat-icon>
+          <span>Dashboard</span>
+        </a>
+      </div>
 
-      <a routerLink="/admins">Dedicated Admin</a>
-      <a routerLink="/services-management">Service Management</a>
+      <div class="nav-section">
+        <div class="section-label">SERVICE OPERATIONS</div>
+
+        <a routerLink="/book-service" routerLinkActive="active">
+          <mat-icon>calendar_month</mat-icon>
+          <span>Book Service</span>
+        </a>
+
+        <a routerLink="/service-requests" routerLinkActive="active">
+          <mat-icon>assignment</mat-icon>
+          <span>Service Requests</span>
+        </a>
+
+        <a routerLink="/worker-jobs" routerLinkActive="active">
+          <mat-icon>work</mat-icon>
+          <span>Worker Jobs</span>
+        </a>
+
+        <a routerLink="/services-management" routerLinkActive="active">
+          <mat-icon>miscellaneous_services</mat-icon>
+          <span>Service Management</span>
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <div class="section-label">WORKFORCE</div>
+
+        <a routerLink="/worker-verification" routerLinkActive="active">
+          <mat-icon>verified_user</mat-icon>
+          <span>Worker Verification</span>
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <div class="section-label">ADMINISTRATION</div>
+
+        <a routerLink="/residents" routerLinkActive="active">
+          <mat-icon>business</mat-icon>
+          <span>Aggregator Management</span>
+        </a>
+
+        <a routerLink="/visitors" routerLinkActive="active">
+          <mat-icon>groups</mat-icon>
+          <span>SPOC Management</span>
+        </a>
+
+        <a routerLink="/admins" routerLinkActive="active">
+          <mat-icon>admin_panel_settings</mat-icon>
+          <span>Dedicated Admin</span>
+        </a>
+      </div>
+
     </nav>
 
+    <!-- Logout -->
     <div class="logout">
-      <a routerLink="/">🚪 Logout</a>
+      <a routerLink="/">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </a>
     </div>
 
   </aside>

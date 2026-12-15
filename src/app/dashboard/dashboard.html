@@ -1,144 +1,215 @@
+
 <app-navbar></app-navbar>
 
 <div class="dashboard-container">
 
   <!-- Welcome Banner -->
   <div class="welcome-banner">
-
     <div>
+      <span class="welcome-label">SERVICEHUB ADMIN PORTAL</span>
       <h1>Welcome Admin</h1>
+      <p>Manage services, workforce and customer requests from one place.</p>
     </div>
 
     <div class="date-box">
       {{ today | date:'EEEE, dd MMM yyyy' }}
     </div>
-
   </div>
 
-  <!-- Statistics Cards -->
+  <!-- Workforce Statistics -->
+  <div class="section-heading">
+    <h2>Workforce Overview</h2>
+    <p>Monitor worker registration and verification status.</p>
+  </div>
 
   <div class="stats-grid">
 
-    <!-- Total Workers -->
-
-    <mat-card class="stat-card residents">
-
+    <mat-card class="stat-card total">
       <div class="card-top">
         <mat-icon>engineering</mat-icon>
       </div>
-
       <div class="card-content">
         <h3>Total Workers</h3>
-<h1>{{ stats.totalWorkers }}</h1>
+        <h1>{{ stats.totalWorkers ?? '—' }}</h1>
       </div>
-
     </mat-card>
 
-    <!-- Unverified Workers -->
-
-    <mat-card class="stat-card complaints">
-
-      <div class="card-top">
-        <mat-icon>person_off</mat-icon>
-      </div>
-
-      <div class="card-content">
-        <h3>Pending Workers</h3>
-<h1>{{ stats.pendingWorkers }}</h1>
-      </div>
-
-    </mat-card>
-
-    <!-- Pending Workers -->
-
-    <mat-card class="stat-card waiting">
-
+    <mat-card class="stat-card pending">
       <div class="card-top">
         <mat-icon>hourglass_top</mat-icon>
       </div>
-
       <div class="card-content">
-        <h3>Verified Workers</h3>
-        <h1>{{ stats.verifiedWorkers }}</h1>
+        <h3>Pending Workers</h3>
+        <h1>{{ stats.pendingWorkers ?? '—' }}</h1>
       </div>
-
     </mat-card>
 
-    <!-- Verified Workers -->
-
-    <mat-card class="stat-card resolved">
-
+    <mat-card class="stat-card verified">
       <div class="card-top">
         <mat-icon>verified_user</mat-icon>
       </div>
+      <div class="card-content">
+        <h3>Verified Workers</h3>
+        <h1>{{ stats.verifiedWorkers ?? '—' }}</h1>
+      </div>
+    </mat-card>
 
+    <mat-card class="stat-card rejected">
+      <div class="card-top">
+        <mat-icon>person_off</mat-icon>
+      </div>
       <div class="card-content">
         <h3>Rejected Workers</h3>
-        <h1>{{ stats.rejectedWorkers }}</h1>
+        <h1>{{ stats.rejectedWorkers ?? '—' }}</h1>
       </div>
-
     </mat-card>
 
   </div>
 
-  <!-- Quick Actions -->
+  <!-- Service Operations -->
+  <div class="section-heading">
+    <h2>Service Operations</h2>
+    <p>Manage the complete service delivery lifecycle.</p>
+  </div>
 
   <div class="actions-grid">
 
-    <!-- Aggregator -->
+    <mat-card class="action-card">
+      <div class="action-icon">
+        <mat-icon>calendar_month</mat-icon>
+      </div>
+      <mat-card-title>Book a Service</mat-card-title>
+      <mat-card-content>
+        <p>Create customer bookings for available services.</p>
+      </mat-card-content>
+      <button mat-flat-button color="primary"
+              routerLink="/book-service">
+        Book Service
+      </button>
+    </mat-card>
 
     <mat-card class="action-card">
-
-      <mat-card-title>
-        Aggregator Management
-      </mat-card-title>
-
+      <div class="action-icon">
+        <mat-icon>assignment</mat-icon>
+      </div>
+      <mat-card-title>Service Requests</mat-card-title>
       <mat-card-content>
-
-        <p>
-          Create and manage aggregators across different states.
-        </p>
-
+        <p>Manage customer requests, worker assignments and service status.</p>
       </mat-card-content>
+      <button mat-flat-button color="primary"
+              routerLink="/service-requests">
+        Manage Requests
+      </button>
+    </mat-card>
 
-      <button
-        mat-raised-button
-        color="primary"
-        routerLink="/residents">
+    <mat-card class="action-card">
+      <div class="action-icon">
+        <mat-icon>work</mat-icon>
+      </div>
+      <mat-card-title>Worker Jobs</mat-card-title>
+      <mat-card-content>
+        <p>Track assigned jobs and manage their completion lifecycle.</p>
+      </mat-card-content>
+      <button mat-flat-button color="primary"
+              routerLink="/worker-jobs">
+        View Worker Jobs
+      </button>
+    </mat-card>
 
+    <mat-card class="action-card">
+      <div class="action-icon">
+        <mat-icon>miscellaneous_services</mat-icon>
+      </div>
+      <mat-card-title>Service Management</mat-card-title>
+      <mat-card-content>
+        <p>Manage service categories, pricing and availability.</p>
+      </mat-card-content>
+      <button mat-flat-button color="primary"
+              routerLink="/services-management">
+        Manage Services
+      </button>
+    </mat-card>
+
+  </div>
+
+  <!-- Workforce Management -->
+  <div class="section-heading">
+    <h2>Workforce Management</h2>
+    <p>Review and manage service professionals.</p>
+  </div>
+
+  <div class="actions-grid">
+
+    <mat-card class="action-card">
+      <div class="action-icon">
+        <mat-icon>verified</mat-icon>
+      </div>
+      <mat-card-title>Worker Verification</mat-card-title>
+      <mat-card-content>
+        <p>Review worker registrations and manage verification status.</p>
+      </mat-card-content>
+      <button mat-flat-button color="primary"
+              routerLink="/worker-verification">
+        Verify Workers
+      </button>
+    </mat-card>
+
+  </div>
+
+  <!-- Administration -->
+  <div class="section-heading">
+    <h2>Administration</h2>
+    <p>Manage organizational and administrative operations.</p>
+  </div>
+
+  <div class="actions-grid">
+
+    <mat-card class="action-card">
+      <div class="action-icon">
+        <mat-icon>business</mat-icon>
+      </div>
+      <mat-card-title>Aggregator Management</mat-card-title>
+      <mat-card-content>
+        <p>Create and manage aggregators across different states.</p>
+      </mat-card-content>
+      <button mat-flat-button color="primary"
+              routerLink="/residents">
         Manage Aggregators
-
       </button>
-
     </mat-card>
-
-    <!-- SPOC -->
 
     <mat-card class="action-card">
-
-      <mat-card-title>
-        SPOC Management
-      </mat-card-title>
-
+      <div class="action-icon">
+        <mat-icon>groups</mat-icon>
+      </div>
+      <mat-card-title>SPOC Management</mat-card-title>
       <mat-card-content>
-
-        <p>
-          Assign and manage SPOCs for different aggregators.
-        </p>
-
+        <p>Assign and manage SPOCs for different aggregators.</p>
       </mat-card-content>
-
-      <button
-        mat-raised-button
-        color="accent"
-        routerLink="/visitors">
-
-        Manage SPOC
-
+      <button mat-flat-button color="primary"
+              routerLink="/visitors">
+        Manage SPOCs
       </button>
-
     </mat-card>
 
+    <mat-card class="action-card">
+      <div class="action-icon">
+        <mat-icon>admin_panel_settings</mat-icon>
+      </div>
+      <mat-card-title>Dedicated Admin</mat-card-title>
+      <mat-card-content>
+        <p>Manage dedicated administrators and their records.</p>
+      </mat-card-content>
+      <button mat-flat-button color="primary"
+              routerLink="/admins">
+        Manage Admins
+      </button>
+    </mat-card>
+
+  </div>
+
+  <div class="dashboard-footer">
+    ServiceHub · Service Booking & Workforce Management Platform
   </div>
 
 </div>

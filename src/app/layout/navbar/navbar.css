@@ -1,47 +1,180 @@
+
 .sidebar {
   position: fixed;
   top: 0;
   left: 0;
   width: 235px;
   height: 100vh;
+  height: 100dvh;
   background: #0f172a;
   color: white;
-  padding: 24px 18px;
+  padding: 22px 14px 16px;
   box-sizing: border-box;
   z-index: 999;
+
+  display: flex;
+  flex-direction: column;
+
+  font-family: Arial, sans-serif;
 }
 
+/* Branding */
+
 .brand {
-  font-size: 22px;
-  font-weight: bold;
-  margin-bottom: 35px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 5px;
+  margin-bottom: 25px;
+  flex-shrink: 0;
 }
+
+.brand-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 10px;
+  background: #1976d2;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand-name {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.brand-subtitle {
+  font-size: 10px;
+  color: #94a3b8;
+  letter-spacing: 0.4px;
+}
+
+/* Navigation */
 
 nav {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
+
+.nav-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.section-label {
+  color: #8493aa;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 0 10px;
+  margin-bottom: 6px;
+}
+
+/* Navigation Links */
 
 nav a,
 .logout a {
-  color: #e5e7eb;
+  color: #cbd5e1;
   text-decoration: none;
-  padding: 12px 14px;
-  border-radius: 8px;
-  display: block;
+  padding: 11px 10px;
+  border-radius: 7px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 12px;
   font-weight: 500;
+  line-height: 1.4;
+
+  transition: background 0.2s, color 0.2s;
 }
 
-nav a:hover,
-.logout a:hover {
+nav a mat-icon,
+.logout a mat-icon {
+  font-size: 19px;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  color: #94a3b8;
+}
+
+nav a:hover {
   background: #1e293b;
   color: white;
 }
 
+nav a:hover mat-icon {
+  color: white;
+}
+
+/* Active Page */
+
+nav a.active {
+  background: #1d4ed8;
+  color: white;
+  font-weight: 600;
+}
+
+nav a.active mat-icon {
+  color: white;
+}
+
+nav a:focus-visible,
+.logout a:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: -2px;
+}
+
+/* Logout */
+
 .logout {
-  position: absolute;
-  bottom: 24px;
-  left: 18px;
-  right: 18px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #263449;
+  flex-shrink: 0;
+}
+
+.logout a:hover {
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+}
+
+.logout a:hover mat-icon {
+  color: #fca5a5;
+}
+
+/* Scrollbar */
+
+nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+nav::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 8px;
+}
+
+nav::-webkit-scrollbar-track {
+  background: transparent;
 }
