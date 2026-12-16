@@ -8,7 +8,7 @@ Built with Angular, TypeScript, Node.js, Express.js and MySQL.
 
 ## Application preview
 
-![ServiceHub dashboard](screenshots/dashboard.png)
+![ServiceHub dashboard](screenshots/dashboard.jpg)
 
 ## Problem statement
 
@@ -126,33 +126,33 @@ Example worker status update body:
 ## Screenshots
 
 ### Admin login
-![Admin login](screenshots/login.png)
+![Admin login](screenshots/login.jpg)
 
 ### Service booking
-![Service booking](screenshots/book-service.png)
+![Service booking](screenshots/book-service.jpg)
 
 ### Service requests
-![Service requests](screenshots/service-requests.png)
+![Service requests](screenshots/service-requests.jpg)
 
 ### Worker jobs
-![Worker jobs](screenshots/worker-jobs.png)
+![Worker jobs](screenshots/worker-jobs.jpg)
 
 ### Worker verification
-![Worker verification](screenshots/worker-verification.png)
+![Worker verification](screenshots/worker-verification.jpg)
 
 ### Service catalog management
-![Service management](screenshots/service-management.png)
+![Service management](screenshots/service-management.jpg)
 
 ### Aggregator management
-![Aggregator management](screenshots/aggregator-management.png)
+![Aggregator management](screenshots/aggregator-management.jpg)
 
 ### SPOC management
-![SPOC management](screenshots/spoc-management.png)
+![SPOC management](screenshots/spoc-management.jpg)
 
 ### Dedicated admin management
-![Dedicated admin management](screenshots/admin-management.png)
+![Dedicated admin management](screenshots/admin-management.jpg)
 
-Personal contact details and other identifying fields are masked in the published screenshots.
+
 
 ## Project structure
 
