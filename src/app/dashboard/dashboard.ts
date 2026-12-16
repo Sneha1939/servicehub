@@ -1,5 +1,10 @@
 
-import { Component, OnInit } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  ChangeDetectorRef
+} from '@angular/core';
+
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -35,7 +40,8 @@ export class Dashboard implements OnInit {
   today = new Date();
 
   constructor(
-    private dashboardService: DashboardService
+    private dashboardService: DashboardService,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -45,7 +51,11 @@ export class Dashboard implements OnInit {
   loadStats(): void {
     this.dashboardService.getStats().subscribe({
       next: (data) => {
+        console.log('Dashboard API response:', data);
+
         this.stats = data as DashboardStats;
+
+        this.cdr.detectChanges();
       },
       error: (err) => {
         console.error('Unable to load dashboard statistics:', err);

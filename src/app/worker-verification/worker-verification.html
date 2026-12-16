@@ -1,1 +1,230 @@
-<p>worker-verification works!</p>
+
+<app-navbar></app-navbar>
+
+<div class="verification-container">
+
+  <div class="page-header">
+    <div>
+      <h1>Worker Verification</h1>
+      <p>
+        Review registered professionals and manage
+        workforce verification status.
+      </p>
+    </div>
+
+    <button class="refresh-btn"
+            (click)="loadWorkers()"
+            [disabled]="loading || updatingId !== null">
+      <mat-icon>refresh</mat-icon>
+      Refresh
+    </button>
+  </div>
+
+  <!-- Statistics -->
+
+  <div class="stats-grid">
+
+    <div class="stat-card total">
+      <mat-icon>engineering</mat-icon>
+      <span>Total Workers</span>
+      <h2>{{ totalWorkers }}</h2>
+    </div>
+
+    <div class="stat-card pending">
+      <mat-icon>hourglass_top</mat-icon>
+      <span>Pending Verification</span>
+      <h2>{{ pendingWorkers }}</h2>
+    </div>
+
+    <div class="stat-card verified">
+      <mat-icon>verified_user</mat-icon>
+      <span>Verified Workers</span>
+      <h2>{{ verifiedWorkers }}</h2>
+    </div>
+
+    <div class="stat-card rejected">
+      <mat-icon>person_off</mat-icon>
+      <span>Rejected Workers</span>
+      <h2>{{ rejectedWorkers }}</h2>
+    </div>
+
+  </div>
+
+  <!-- Messages -->
+
+  <div class="success-message" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Worker Records -->
+
+  <div class="table-card">
+
+    <div class="table-header">
+      <div>
+        <h2>Registered Workers</h2>
+        <p>Review and update worker eligibility.</p>
+      </div>
+
+      <span class="record-count">
+        {{ filteredWorkers.length }} records
+      </span>
+    </div>
+
+    <!-- Filters -->
+
+    <div class="filters">
+
+      <div class="search-box">
+        <mat-icon>search</mat-icon>
+
+        <input
+          type="text"
+          placeholder="Search name, phone, aggregator or state"
+          [(ngModel)]="searchTerm">
+      </div>
+
+      <select [(ngModel)]="statusFilter">
+        <option value="All">All statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="Verified">Verified</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+
+      <button class="clear-btn"
+              (click)="clearFilters()">
+        Clear Filters
+      </button>
+
+    </div>
+
+    <!-- Loading -->
+
+    <div class="empty-state" *ngIf="loading">
+      Loading worker records...
+    </div>
+
+    <!-- Table -->
+
+    <div class="table-wrapper" *ngIf="!loading">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Worker</th>
+            <th>Contact</th>
+            <th>Aggregator</th>
+            <th>State</th>
+            <th>Availability</th>
+            <th>Verification</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let worker of filteredWorkers">
+
+            <td>#{{ worker.id }}</td>
+
+            <td>
+              <strong>{{ worker.worker_name }}</strong>
+              <small>
+                {{ worker.workplace_name || '—' }}
+              </small>
+            </td>
+
+            <td>{{ worker.phone_number || '—' }}</td>
+
+            <td>{{ worker.aggregator || '—' }}</td>
+
+            <td>{{ worker.state || '—' }}</td>
+
+            <td>
+              <span class="availability"
+                    [class.available]="
+                      worker.availability_status === 'AVAILABLE'
+                    ">
+                {{ worker.availability_status || '—' }}
+              </span>
+            </td>
+
+            <td>
+              <span
+                class="status-badge"
+                [ngClass]="
+                  worker.verification_status.toLowerCase()
+                ">
+                {{ worker.verification_status }}
+              </span>
+            </td>
+
+            <td>
+
+              <div class="action-buttons">
+
+                <button
+                  class="verify-btn"
+                  *ngIf="worker.verification_status === 'Pending'"
+                  [disabled]="updatingId !== null"
+                  (click)="updateStatus(worker, 'Verified')">
+                  Verify
+                </button>
+
+                <button
+                  class="reject-btn"
+                  *ngIf="worker.verification_status === 'Pending'"
+                  [disabled]="updatingId !== null"
+                  (click)="updateStatus(worker, 'Rejected')">
+                  Reject
+                </button>
+
+                <button
+                  class="reset-btn"
+                  *ngIf="worker.verification_status !== 'Pending'"
+                  [disabled]="updatingId !== null"
+                  (click)="updateStatus(worker, 'Pending')">
+                  Reopen
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+      <div class="empty-state"
+           *ngIf="filteredWorkers.length === 0">
+        <mat-icon>search_off</mat-icon>
+        <h3>No workers found</h3>
+        <p>Try changing your search or status filter.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="info-panel">
+    <mat-icon>info</mat-icon>
+
+    <div>
+      <strong>Worker eligibility</strong>
+      <p>
+        Only verified and available workers matching an
+        active service category are returned by the
+        worker matching API.
+      </p>
+    </div>
+  </div>
+
+</div>
